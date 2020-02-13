@@ -1,0 +1,103 @@
+1. [Configuring Sanoid](#configuring-sanoid)
+2. [Templates](#templates)
+    - [Options](#options)
+3. [Examples](#examples)
+
+***
+
+# Configuring Sanoid
+
+When Sanoid is installed, it will place an example config file at `/etc/sanoid/sanoid.defaults.conf`. This file is required, but should not be modified. Instead, you should use the file `/etc/sanoid/sanoid.conf` to configure your Sanoid installation.
+
+The config file uses a .inf layout. The dataset you want to configure should be put in square brackets, and any configuration should be placed below that.
+
+```
+[dataset1]
+recursive = yes
+
+[dataset2]
+use_template = backup
+```
+
+## Options
+*Please note that this is not an exhaustive list. Look in `/etc/sanoid/sanoid.defaults.conf` for more.
+
+| Flag                   | Description           |
+| ---------------------- | --------------------- |
+| process_children_only  | Indicates that only datasets under this one should be processed |
+| use_template           | Which template should be applied to this dataset |
+| recursive              | Whether options should be applied to datasets under this one, including this one |
+| frequent_period        | How often snapshots should be taken under an hour. e.g. frequent_period = 15 means four snapshots each hour 15 minutes apart, frequent_period = 45 means two snapshots each hour with different time gaps between them: 45 minutes and 15 minutes |
+| autosnap               | Sets whether snapshots should be taken automatically |
+| frequently             | How many sub-hourly backups should be kept |
+| hourly                 | How many hourly backups should be kept |
+| daily                  | How many daily backups should be kept |
+| monthly                | How many monthly backups should be kept |
+| yearly                 | How many yearly backups should be kept |
+| autoprune              | How many hourly backups should be kept |
+| prune_defer            | Skip pruning based on used % of pool. A value of 0 means always prune |
+
+# Templates
+
+Templates can be used to define common behavior. Templates are defined just like datasets, but the name must start with "template_". Let's look at the example below.
+
+``` inf
+[rpool/vms/ubuntu]
+use_template = production
+
+[rpool/vms/fedora]
+use_template = production
+
+[rpool/vms/snapshots]
+use_template = archive
+process_children_only = yes
+
+[template_production]
+    frequently = 0
+    hourly = 36
+    daily = 30
+    monthly = 1
+    yearly = 0
+    autosnap = yes
+    autoprune = yes
+
+[template_archive]
+    frequently = 0
+    hourly = 0
+    daily = 30
+    monthly = 12
+    yearly = 2
+    autosnap = yes
+```
+
+In this example, I have a vm dataset and vm snapshots being automatically processed by Sanoid. I've defined two templates, production and archive, with specific behaviors. My production template is geared for live machines, and will take more frequent snapshots, but not hang on to them as long. My archive template takes fewer snapshots,  but will hang onto them longer. The archive template will also not automatically prune snapshots.
+
+Also note the `process_children_only` flag under my snapshots dataset. even though we're using templates, we can still define behavior specific to a dataset.
+
+# Examples
+
+An example config file looks like this
+
+``` inf
+[data/home]
+	use_template = production
+[data/images]
+	use_template = production
+	recursive = yes
+	process_children_only = yes
+[data/images/win7]
+	hourly = 4
+
+#############################
+# templates below this line #
+#############################
+
+[template_production]
+        frequently = 0
+        hourly = 36
+        daily = 30
+        monthly = 3
+        yearly = 0
+        autosnap = yes
+        autoprune = yes
+```
