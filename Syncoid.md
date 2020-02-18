@@ -1,0 +1,67 @@
+Syncoid is a replication tool, which facilitates the asynchronous incremental replication of ZFS filesystems. Syncoid allows you to reliably replicate your ZFS snapshots to another ZFS filesystem, near or far.
+
+***
+
+1. [Using Syncoid](#using-syncoid)
+    - [Options](#options)
+2. [Examples](#examples)
+
+***
+
+# Using Syncoid
+
+Syncoid is easy to use. Simply call syncoid with a target and destination pool, and replication will begin.
+
+`syncoid data/images/vm backup/images/vm`
+
+This will begin replication from the local dataset data/images/vm to another local dataset backup/images/vm. Syncoid also supports both push and pull replication with remote hosts over ssh. This is acomplished by adding a username and hostname before the dataset you'd like to replicate.
+
+`syncoid data/images/vm root@remotehost:backup/images/vm`
+
+This would replicate your local dataset (the dataset to be backed up) to a remote dataset (the machine to store your backups).
+
+`syncoid root@remotehost:data/images/vm backup/images/vm`
+
+This would replicate a remote dataset to a local dataset. In this example, the machine which will be storing your backups is pulling from the machine being backed up.
+
+## Options
+
+Syncoid's default behavior is changed using command flags. Unlike sanoid, there is no config file to modify. Here are the options which can be passed to syncoid at runtime.
+
+| Flag                   | Description           |
+| ---------------------- | --------------------- |
+| [source]               | This is the source dataset. It can be either local or remote |
+| [destination]          | This is the destination dataset. It can be either local or remote |
+| --identifier=          | Adds the given identifier to the snapshot name after "syncoid_" prefix and before the hostname. This enables the use case of reliable replication to multiple targets from the same host. The following chars are allowed: a-z, A-Z, 0-9, _, -, : and . . |
+| -r --recursive         | This will also transfer child datasets |
+| --skip-parent          | This will skip the syncing of the parent dataset. Does nothing without '--recursive' option |
+| --compress             | Currently accepted options: gzip, pigz-fast, pigz-slow, zstd-fast, zstd-slow, lz4, xz, lzo (default) & none. If the selected compression method is unavailable on the source and destination, no compression will be used |
+| --source-bw-limit <limit t\|g\|m\|k> | This is the bandwidth limit in bytes (kbytes, mbytes, etc) per second imposed upon the source. This is mainly used if the target does not have mbuffer installed, but bandwidth limits are desired |
+| --target-bw-limit <limit t\|g\|m\|k> | This is the bandwidth limit in bytes (kbytes, mbytesm etc) per second imposed upon the target. This is mainly used if the source does not have mbuffer installed, but bandwidth limits are desired. |
+| --no-command-checks    | Does not check the existence of commands before attempting the transfer, providing administrators a way to run the tool with minimal overhead and maximum speed, at risk of potentially failed replication, or other possible edge cases. It assumes all programs are available, and should not be used in most situations. **This is an not an officially supported run mode** |
+| --no-stream            | This argument tells syncoid to use -i incrementals, not -I. This updates the target with the newest snapshot from the source, without replicating the intermediate snapshots in between. (If used for an initial synchronization, will do a full replication from newest snapshot and exit immediately, rather than starting with the oldest and then doing an immediate -i to the newest.) |
+| --no-sync-snap         | This argument tells syncoid to restrict itself to existing snapshots, instead of creating a semi-ephemeral syncoid snapshot at execution time. Especially useful in multi-target (A->B, A->C) replication schemes, where you might otherwise accumulate a large number of foreign syncoid snapshots |
+| --create-bookmark      | This argument tells syncoid to create a zfs bookmark for the newest snapshot after it got replicated successfully. The bookmark name will be equal to the snapshot name. Only works in combination with the --no-sync-snap option. This can be very useful for irregular replication where the last matching snapshot on the source was already deleted but the bookmark remains so a replication is still possible |
+| --no-clone-rollback    | Do not rollback clones on target |
+| --no-rollback          | Do not rollback anything (clones or snapshots) on target host |
+| --exclude=REGEX        | The given regular expression will be matched against all datasets which would be synced by this run and excludes them. This argument can be specified multiple times |
+| --no-resume            | This argument tells syncoid to not use resumeable zfs send/receive streams |
+| --force-delete         | Remove target datasets recursively (WARNING: this will also affect child datasets with matching snapshots/bookmarks), if there are no matching snapshots/bookmarks |
+| --no-clone-handling    | This argument tells syncoid to not recreate clones on the target on initial sync and doing a normal replication instead |
+| --dump-snaps           | This prints a list of snapshots during the run |
+| --no-privilege-elevation | Bypass the root check and assume syncoid has the necessary permissions (for use with ZFS permission delegation) |
+| --sshport              | Allow sync to/from boxes running SSH on non-standard ports |
+| --sshcipher            | Instruct ssh to use a particular cipher set |
+| --sshoption            | Passes option to ssh. This argument can be specified multiple times |
+| --sshkey               | Use specified identity file as per ssh -i |
+| --quiet                | Suppress non-error output |
+| --debug                | This prints out quite alot of additional information during a sanoid run, and is normally not needed |
+| --help                 | Show help message |
+| --version              | Print version and exit |
+| --monitor-version      | This doesn't do anything right now |
+
+# Examples
+
+`/usr/sbin/syncoid --recursive rpool HOST:tank/backup/rpool`
+
+In this basic example, we're doing push-replication. We pass the --recursive flag as we want every dataset under rpool to also be replicated.
