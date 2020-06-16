@@ -1,6 +1,7 @@
 1. [Configuring Sanoid](#configuring-sanoid)
 2. [Templates](#templates)
     - [Options](#options)
+    - [Flags](#flags)
 3. [Examples](#examples)
 
 ***
@@ -36,6 +37,26 @@ use_template = backup
 | yearly                 | How many yearly backups should be kept |
 | autoprune              | How many hourly backups should be kept |
 | prune_defer            | Skip pruning based on used % of pool. A value of 0 means always prune |
+
+## Flags
+
+| Flag                   | Description           |
+| ---------------------- | --------------------- |
+| --configdir=<DIR>      | Specify a different directory to look for sanoid.conf |
+| --cron                 | Creates snapshots and purges expired snapshots |
+| --verbose              | Prints out additional information during a sanoid run |
+| --readonly             | Simulates creation/deletion of snapshots. No changes are made |
+| --quiet                | Suppresses non-error output |
+| --force-update         | Clears out sanoid's zfs snapshot cache |
+| --monitor-health       | Reports on zpool "health", in a Nagios compatible format |
+| --monitor-capacity     | Reports on zpool capacity, in a Nagios compatible format |
+| --monitor-snapshots    | Reports on snapshot "health", in a Nagios compatible format |
+| --take-snapshots       | Creates snapshots as specified in sanoid.conf |
+| --prune-snapshots      | Purges expired snapshots as specified in sanoid.conf |
+| --force-prune          | Purges expired snapshots even if a send/recv is in progress |
+| --help                 | Prints this helptext
+| --version              | Prints the version number
+| --debug                | Prints out a lot of additional information during a sanoid run
 
 # Templates
 
