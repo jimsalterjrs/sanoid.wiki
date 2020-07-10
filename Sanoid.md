@@ -35,7 +35,7 @@ use_template = backup
 | daily                  | How many daily backups should be kept |
 | monthly                | How many monthly backups should be kept |
 | yearly                 | How many yearly backups should be kept |
-| autoprune              | How many hourly backups should be kept |
+| autoprune              | Should old snapshots be pruned |
 | prune_defer            | Skip pruning based on used % of pool. A value of 0 means always prune |
 
 ## Flags
