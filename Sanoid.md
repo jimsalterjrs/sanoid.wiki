@@ -122,3 +122,11 @@ An example config file looks like this
         autosnap = yes
         autoprune = yes
 ```
+
+# Running Sanoid
+
+## Ubuntu Linux 20.04 and newer
+
+During installation from the Ubuntu repositories, the systemd timer unit `sanoid.timer` is created which is set to run sanoid every 15 minutes. Therefore there is no need to create an entry in crontab. Having a crontab entry in addition to the `sanoid.timer` will result in errors similar to `cannot create snapshot '<pool>/<dataset>@<snapshot>': dataset already exists`.
+
+## Other Distributions
