@@ -3,6 +3,7 @@
     - [Options](#options)
     - [Flags](#flags)
 3. [Examples](#examples)
+4. [Running Sanoid](#running-sanoid)
 
 ***
 
