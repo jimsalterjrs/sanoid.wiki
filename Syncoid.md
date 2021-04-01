@@ -48,7 +48,7 @@ Syncoid's default behavior is changed using command flags. Unlike sanoid, there 
 | --no-resume            | This argument tells syncoid to not use resumeable zfs send/receive streams |
 | --force-delete         | Remove target datasets recursively (WARNING: this will also affect child datasets with matching snapshots/bookmarks), if there are no matching snapshots/bookmarks |
 | --no-clone-handling    | This argument tells syncoid to not recreate clones on the target on initial sync and doing a normal replication instead |
-| --dump-snaps           | This prints a list of snapshots during the run |
+| --dumpsnaps           | This prints a list of snapshots during the run |
 | --no-privilege-elevation | Bypass the root check and assume syncoid has the necessary permissions (for use with ZFS permission delegation) |
 | --sshport              | Allow sync to/from boxes running SSH on non-standard ports |
 | --sshcipher            | Instruct ssh to use a particular cipher set |
