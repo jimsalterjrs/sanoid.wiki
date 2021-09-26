@@ -86,7 +86,7 @@ sudo zfs allow -u localuser send,snapshot,hold rpool
 On the receiving side, you will need the `compression`, `mountpoint`, `create`, `mount`, `receive`, `rollback` and `destroy` permissions. You can apply them as such:
 
 ```bash
-zfs allow -u remoteuser compression,mountpoint,create,mount,receive,rollback,destroy tank/backup/rpool
+sudo zfs allow -u remoteuser compression,mountpoint,create,mount,receive,rollback,destroy tank/backup/rpool
 ```
 
 Now you can run `syncoid` as your own user, rather than root. This does require the `--no-privilege-escalation` option, as shown in the example below:
