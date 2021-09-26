@@ -83,7 +83,7 @@ On the machine you want to sync the dataset from, you'll need the `send`, `snaps
 sudo zfs allow -u localuser send,snapshot,hold rpool
 ```
 
-On the receiving side, you will need the `compression`, `mountpoint`, `create`, `mount`, `receive`, `rollback` and `destroy` destroy permissions. You can apply them as such:
+On the receiving side, you will need the `compression`, `mountpoint`, `create`, `mount`, `receive`, `rollback` and `destroy` permissions. You can apply them as such:
 
 ```bash
 zfs allow -u remoteuser compression,mountpoint,create,mount,receive,rollback,destroy tank/backup/rpool
