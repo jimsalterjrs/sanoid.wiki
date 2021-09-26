@@ -62,6 +62,35 @@ Syncoid's default behavior is changed using command flags. Unlike sanoid, there 
 
 # Examples
 
+The examples assume that:
+
+* Your local pool is called `rpool`
+* The remote pool is called `tank/backup/rpool`
+* Your local user us called `localuser`
+* Your remote user is called `remoteuser`
+
 `/usr/sbin/syncoid --recursive rpool HOST:tank/backup/rpool`
 
 In this basic example, we're doing push-replication. We pass the --recursive flag as we want every dataset under rpool to also be replicated.
+
+## Running without root
+
+In order to run `syncoid` without root permissions, you'll need to set a few ZFS permissions on both the sending and receiving end.
+
+On the machine you want to sync the dataset from, you'll need the `send`, `snapshot` and `hold` permissions. You can apply them as such:
+
+```bash
+sudo zfs allow -u localuser send,snapshot,hold rpool
+```
+
+On the receiving side, you will need the `compression`, `mountpoint`, `create`, `mount`, `receive`, `rollback` and `destroy` destroy permissions. You can apply them as such:
+
+```bash
+zfs allow -u remoteuser compression,mountpoint,create,mount,receive,rollback,destroy tank/backup/rpool
+```
+
+Now you can run `syncoid` as your own user, rather than root. This does require the `--no-privilege-escalation` option, as shown in the example below:
+
+```bash
+localuser@localmachine:~$ /usr/sbin/syncoid --no-privilege-escalation--recursive rpool remoteuser@HOST:tank/backup/rpool
+```
