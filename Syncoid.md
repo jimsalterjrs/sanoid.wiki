@@ -89,8 +89,8 @@ On the receiving side, you will need the `compression`, `mountpoint`, `create`, 
 sudo zfs allow -u remoteuser compression,mountpoint,create,mount,receive,rollback,destroy tank/backup/rpool
 ```
 
-Now you can run `syncoid` as your own user, rather than root. This does require the `--no-privilege-escalation` option, as shown in the example below:
+Now you can run `syncoid` as your own user, rather than root. This does require the `--no-privilege-elevation option, as shown in the example below:
 
 ```bash
-localuser@localmachine:~$ /usr/sbin/syncoid --no-privilege-escalation--recursive rpool remoteuser@HOST:tank/backup/rpool
+localuser@localmachine:~$ /usr/sbin/syncoid --no-privilege-elevation --recursive rpool remoteuser@HOST:tank/backup/rpool
 ```
