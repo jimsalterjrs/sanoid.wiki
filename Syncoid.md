@@ -5,6 +5,7 @@ Syncoid is a replication tool, which facilitates the asynchronous incremental re
 1. [Using Syncoid](#using-syncoid)
     - [Options](#options)
 2. [Examples](#examples)
+3. [Pruning](#pruning)
 
 ***
 
@@ -93,4 +94,51 @@ Now you can run `syncoid` as your own user, rather than root. This does require 
 
 ```bash
 localuser@localmachine:~$ /usr/sbin/syncoid --no-privilege-elevation --recursive rpool remoteuser@HOST:tank/backup/rpool
+```
+
+# Pruning
+
+Syncoid doesn't purge outdated snapshots from the target, even if they don't exist on the source anymore. You can run sanoid with ```autosnap = no``` and ```autoprune = yes``` on the target to do that:
+
+sanoid.conf:
+
+```
+[backup/images/vm]
+    ### remove outdated snapshots
+    autoprune = yes
+    ### don't have sanoid take snapshots as they are coming from syncoid
+    autosnap = no
+    ### define what to keep
+    frequently = 0
+    hourly = 36
+    daily = 30
+    monthly = 6
+    yearly = 0
+```
+
+It's possible to create a reusable template as well:
+
+```
+[template_backup]
+    ### remove outdated snapshots
+    autoprune = yes
+    ### don't take snapshots as they are coming from syncoid
+    autosnap = no
+    ### define what to keep
+    frequently = 0
+    hourly = 36
+    daily = 30
+    monthly = 6
+    yearly = 0
+
+# same as previous example
+[backup/images/vm]
+    use_template = backup
+
+# recursively pruning all datasets on backup/images is also possible
+[backup/images]
+    use_template = backup
+    recursive = yes
+    ### uncommenting the following line excludes snapshots on "backup/images" itself from pruning
+    # process_children_only = yes
 ```
