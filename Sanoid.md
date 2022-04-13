@@ -27,8 +27,8 @@ use_template = backup
 | Flag                   | Description           |
 | ---------------------- | --------------------- |
 | process_children_only  | Indicates that only datasets under this one should be processed |
-| use_template           | Which template should be applied to this dataset |
-| recursive              | Whether options should be applied to datasets under this one, including this one |
+| use_template           | Which template should be applied to this dataset (not allowed in templates)|
+| recursive              | Whether options should be applied to datasets under this one, including this one (not allowed in templates)|
 | frequent_period        | How often snapshots should be taken under an hour. e.g. frequent_period = 15 means four snapshots each hour 15 minutes apart, frequent_period = 45 means two snapshots each hour with different time gaps between them: 45 minutes and 15 minutes |
 | autosnap               | Sets whether snapshots should be taken automatically |
 | frequently             | How many sub-hourly backups should be kept |
