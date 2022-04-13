@@ -1,7 +1,7 @@
 1. [Configuring Sanoid](#configuring-sanoid)
-2. [Templates](#templates)
     - [Options](#options)
     - [Flags](#flags)
+2. [Templates](#templates)
 3. [Examples](#examples)
 4. [Running Sanoid](#running-sanoid)
 
