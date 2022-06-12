@@ -130,4 +130,12 @@ An example config file looks like this
 
 During installation from the Ubuntu repositories, the systemd timer unit `sanoid.timer` is created which is set to run sanoid every 15 minutes. Therefore there is no need to create an entry in crontab. Having a crontab entry in addition to the `sanoid.timer` will result in errors similar to `cannot create snapshot '<pool>/<dataset>@<snapshot>': dataset already exists`.
 
+### Systemd configuration
+
+By default, the `sanoid.timer` timer unit runs the `sanoid-prune` service followed by the `sanoid` service. To edit any of the command-line options, you can edit these service files. 
+
+## Archlinux
+
+Sanoid is packaged in the unofficial user repository, [the AUR](https://aur.archlinux.org/packages/sanoid). The default installation contains the same unit files that are distributed with the Ubuntu package.
+
 ## Other Distributions
