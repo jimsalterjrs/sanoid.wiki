@@ -9,13 +9,17 @@ Syncoid is a replication tool, which facilitates the asynchronous incremental re
 
 ***
 
+# Primer
+
+Syncoid automates the process of incrementally replicating ZFS datasets to remote hosts. Traditionally, this is accomplished through the use of ZFS send and receive replication. On the first replication, Syncoid transfers the dataset and all snapshots to the remote host. On subsequent replications, Syncoid only transfers the content which have changed since the previous replication (including intermediate snapshots.) Syncoid is agnostic with respect to how the snapshots are created, destroyed, or managed on either host. Syncoid manages it's own snapshots to facilitate replication but these are created and deleted by Synocoid at will and should not be relied on for data retention.
+
 # Using Syncoid
 
 Syncoid is easy to use. Simply call syncoid with a target and destination pool, and replication will begin.
 
 `syncoid data/images/vm backup/images/vm`
 
-This will begin replication from the local dataset data/images/vm to another local dataset backup/images/vm. Syncoid also supports both push and pull replication with remote hosts over ssh. This is acomplished by adding a username and hostname before the dataset you'd like to replicate.
+This will begin replication from the local dataset data/images/vm to another local dataset backup/images/vm. Syncoid also supports both push and pull replication with remote hosts over ssh. This is accomplished by adding a username and hostname before the dataset you'd like to replicate.
 
 `syncoid data/images/vm root@remotehost:backup/images/vm`
 
@@ -96,9 +100,9 @@ Now you can run `syncoid` as your own user, rather than root. This does require 
 localuser@localmachine:~$ /usr/sbin/syncoid --no-privilege-elevation --recursive rpool remoteuser@HOST:tank/backup/rpool
 ```
 
-# Pruning
+# Snapshot Management with Sanoid
 
-Syncoid doesn't purge outdated snapshots from the target, even if they don't exist on the source anymore. You can run sanoid with ```autosnap = no``` and ```autoprune = yes``` on the target to do that:
+Syncoid is agnostic to how snapshots are managed on either host. By default, snapshots created on the host are not destroyed on the destination when they are removed from the host. This protects against accidental data loss. It also allows for different data retention policies on the source and destination hosts. If the snapshots were taken with sanoid, you can run sanoid on the remote target with ```autosnap = no``` and ```autoprune = yes``` to prune old snapshots:
 
 sanoid.conf:
 
