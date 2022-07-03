@@ -82,10 +82,10 @@ In this basic example, we're doing push-replication. We pass the --recursive fla
 
 In order to run `syncoid` without root permissions, you'll need to set a few ZFS permissions on both the sending and receiving end.
 
-On the machine you want to sync the dataset from, you'll need the `send`, `snapshot` and `hold` permissions. You can apply them as such:
+On the machine you want to sync the dataset from, you'll need the `send`, `hold`, `snapshot`, and `destroy` permissions. Last two are not needed when using `--no-sync-snap`. You can apply them as such:
 
 ```bash
-sudo zfs allow -u localuser send,snapshot,hold rpool
+sudo zfs allow -u localuser send,hold,snapshot,destroy rpool
 ```
 
 On the receiving side, you will need the `compression`, `mountpoint`, `create`, `mount`, `receive`, `rollback` and `destroy` permissions. You can apply them as such:
