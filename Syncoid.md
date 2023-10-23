@@ -86,7 +86,7 @@ In order to run `syncoid` without root permissions, you'll need to set a few ZFS
 On the machine you want to sync the dataset from, you'll need the `send`, `hold`, `mount`, `snapshot`, and `destroy` permissions. The last three are not needed when using `--no-sync-snap`. You can apply them as such:
 
 ```bash
-sudo zfs allow -u localuser mount,send,hold,snapshot,destroy rpool
+sudo zfs allow -u localuser send,hold,mount,snapshot,destroy rpool
 ```
 
 On the receiving side, you will need the `compression`, `mountpoint`, `create`, `mount`, `receive`, `rollback` and `destroy` permissions. You can apply them as such:
