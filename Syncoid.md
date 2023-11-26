@@ -55,6 +55,7 @@ Syncoid's default behavior is changed using command flags. Unlike sanoid, there 
 | --no-clone-handling    | This argument tells syncoid to not recreate clones on the target on initial sync and doing a normal replication instead |
 | --dumpsnaps           | This prints a list of snapshots during the run |
 | --no-privilege-elevation | Bypass the root check and assume syncoid has the necessary permissions (for use with ZFS permission delegation) |
+| --recvoptions          | Additional options for the `zfs recv` command. |
 | --sendoptions          | Additional options for the `zfs send` command. (`zfs send -w` equals `--sendoptions="w"`) |
 | --sshport              | Allow sync to/from boxes running SSH on non-standard ports |
 | --sshcipher            | Instruct ssh to use a particular cipher set |
