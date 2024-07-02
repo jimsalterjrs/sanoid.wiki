@@ -22,7 +22,7 @@ use_template = backup
 ```
 
 ## Options
-*Please note that this is not an exhaustive list. Look in `/etc/sanoid/sanoid.defaults.conf` for more.
+*Please note that this is not an exhaustive list. Look in [`/etc/sanoid/sanoid.defaults.conf`](https://github.com/jimsalterjrs/sanoid/blob/master/sanoid.defaults.conf) for more.
 
 | Flag                   | Description           |
 | ---------------------- | --------------------- |
