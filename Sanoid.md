@@ -9,7 +9,7 @@
 
 # Configuring Sanoid
 
-When Sanoid is installed, it will place an example config file at `/etc/sanoid/sanoid.defaults.conf`. This file is required, but should not be modified. Instead, you should use the file `/etc/sanoid/sanoid.conf` to configure your Sanoid installation. Users of Ubuntu 20.04 can find the example config file at `/usr/share/doc/sanoid/examples/sanoid.conf` and can copy it to `/etc/sanoid/sanoid.conf` to start their own configuration.
+When Sanoid is installed, it will place an example config file at `/etc/sanoid/sanoid.defaults.conf`. This file is required, but should not be modified. Instead, you should use the file `/etc/sanoid/sanoid.conf` to configure your Sanoid installation. Users of Ubuntu 20.04 can find [the example config file](https://github.com/jimsalterjrs/sanoid/blob/master/sanoid.conf) at `/usr/share/doc/sanoid/examples/sanoid.conf` and can copy it to `/etc/sanoid/sanoid.conf` to start their own configuration.
 
 The config file uses a .inf layout. The dataset you want to configure should be put in square brackets, and any configuration should be placed below that.
 
