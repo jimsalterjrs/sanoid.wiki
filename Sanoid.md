@@ -54,7 +54,6 @@ use_template = backup
 | --monitor-snapshots    | Reports on snapshot "health", in a Nagios compatible format |
 | --take-snapshots       | Creates snapshots as specified in sanoid.conf |
 | --prune-snapshots      | Purges expired snapshots as specified in sanoid.conf |
-| --force-prune          | Purges expired snapshots even if a send/recv is in progress |
 | --help                 | Prints this helptext
 | --version              | Prints the version number
 | --debug                | Prints out a lot of additional information during a sanoid run
