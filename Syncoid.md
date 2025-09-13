@@ -49,7 +49,7 @@ Syncoid's default behavior is changed using command flags. Unlike sanoid, there 
 | --create-bookmark      | This argument tells syncoid to create a zfs bookmark for the newest snapshot after it got replicated successfully. The bookmark name will be equal to the snapshot name. Only works in combination with the --no-sync-snap option. This can be very useful for irregular replication where the last matching snapshot on the source was already deleted but the bookmark remains so a replication is still possible |
 | --no-clone-rollback    | Do not rollback clones on target |
 | --no-rollback          | Do not rollback anything (clones or snapshots) on target host |
-| --exclude=REGEX        | The given regular expression will be matched against all datasets which would be synced by this run and excludes them. This argument can be specified multiple times |
+| --exclude-datasets=REGEX        | The given regular expression will be matched against all datasets which would be synced by this run and excludes them. This argument can be specified multiple times. Was previously called `--exclude`. |
 | --no-resume            | This argument tells syncoid to not use resumeable zfs send/receive streams |
 | --force-delete         | Remove target datasets recursively (WARNING: this will also affect child datasets with matching snapshots/bookmarks), if there are no matching snapshots/bookmarks |
 | --no-clone-handling    | This argument tells syncoid to not recreate clones on the target on initial sync and doing a normal replication instead |
