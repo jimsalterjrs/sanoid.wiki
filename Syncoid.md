@@ -47,6 +47,7 @@ Syncoid's default behavior is changed using command flags. Unlike sanoid, there 
 | --no-stream            | This argument tells syncoid to use -i incrementals, not -I. This updates the target with the newest snapshot from the source, without replicating the intermediate snapshots in between. (If used for an initial synchronization, will do a full replication from newest snapshot and exit immediately, rather than starting with the oldest and then doing an immediate -i to the newest.) |
 | --no-sync-snap         | This argument tells syncoid to restrict itself to existing snapshots, instead of creating a semi-ephemeral syncoid snapshot at execution time. Especially useful in multi-target (A->B, A->C) replication schemes, where you might otherwise accumulate a large number of foreign syncoid snapshots |
 | --create-bookmark      | This argument tells syncoid to create a zfs bookmark for the newest snapshot after it got replicated successfully. The bookmark name will be equal to the snapshot name. Only works in combination with the --no-sync-snap option. This can be very useful for irregular replication where the last matching snapshot on the source was already deleted but the bookmark remains so a replication is still possible |
+| --use-hold             | Adds a hold to the newest snapshot on the source and target after replication succeeds and removes the hold after the next successful replication. The hold name includes the identifier if set. This allows for separate holds in case of multiple targets. |
 | --no-clone-rollback    | Do not rollback clones on target |
 | --no-rollback          | Do not rollback anything (clones or snapshots) on target host |
 | --exclude-datasets=REGEX        | The given regular expression will be matched against all datasets which would be synced by this run and excludes them. This argument can be specified multiple times. Was previously called `--exclude`. |
@@ -90,17 +91,22 @@ On the machine you want to sync the dataset from, you'll need the `send`, `hold`
 sudo zfs allow -u localuser send,hold,mount,snapshot,destroy rpool
 ```
 
-On the receiving side, you will need the `compression`, `mountpoint`, `create`, `mount`, `receive`, `rollback` and `destroy` permissions. You can apply them as such:
+On the receiving side, you will need the `compression`, `mountpoint`, `create`, `mount`, `receive`, `rollback` and `destroy` permissions. The last two are not needed when using `--no-rollback`. You can apply them as such:
 
 ```bash
 sudo zfs allow -u remoteuser compression,mountpoint,create,mount,receive,rollback,destroy tank/backup/rpool
 ```
 
-Now you can run `syncoid` as your own user, rather than root. This does require the `--no-privilege-elevation option, as shown in the example below:
+Now you can run `syncoid` as your own user, rather than root. This does require the `--no-privilege-elevation` option, as shown in the example below:
 
 ```bash
 localuser@localmachine:~$ /usr/sbin/syncoid --no-privilege-elevation --recursive rpool remoteuser@HOST:tank/backup/rpool
 ```
+
+### Optional Permissions
+
+* If you use `--use-hold`, you'll also need to add the `release` permission on the sending and receiving side.
+* If you use `--create-bookmark`, you'll also need to add the `bookmark` permission on the sending side.
 
 # Snapshot Management with Sanoid
 
