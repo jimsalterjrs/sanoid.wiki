@@ -60,18 +60,24 @@ use_template = backup
 
 # Templates
 
-Templates can be used to define common behavior. Templates are defined just like datasets, but the name must start with "template_". Let's look at the example below.
+Templates can be used to define common behavior.
+
+Templates are defined just like datasets, but the name must start with "template_".
+
+Reference the template by setting the `use_template` field to the template's name, excluding "template_".
+
+Let's look at the example below.
 
 ``` inf
 [rpool/vms/ubuntu]
-use_template = production
+    use_template = production
 
 [rpool/vms/fedora]
-use_template = production
+    use_template = production
 
 [rpool/vms/snapshots]
-use_template = archive
-process_children_only = yes
+    use_template = archive
+    process_children_only = yes
 
 [template_production]
     frequently = 0
