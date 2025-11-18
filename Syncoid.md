@@ -74,7 +74,7 @@ The examples assume that:
 
 * Your local pool is called `rpool`
 * The remote pool is called `tank/backup/rpool`
-* Your local user us called `localuser`
+* Your local user is called `localuser`
 * Your remote user is called `remoteuser`
 
 `/usr/sbin/syncoid --recursive rpool HOST:tank/backup/rpool`
